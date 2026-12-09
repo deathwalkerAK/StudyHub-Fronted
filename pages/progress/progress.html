@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub Progress</title>
+    <link rel="stylesheet" href="../sidebar/sidebar.css">
+    <link rel="stylesheet" href="progress.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body data-page="Progress">
+    <main class="progress-layout">
+        <nav id="sidebar" aria-label="Main navigation"></nav>
+        <section class="progress-content" aria-labelledby="progress-heading">
+            <header class="progress-header">
+                <div>
+                    <h1 id="progress-heading">
+                        <i class="ri-bar-chart-box-line" aria-hidden="true"></i>
+                        My Progress
+                    </h1>
+                    <p>Track your learning journey</p>
+                </div>
+                <span class="progress-page-badge">
+                    <i class="ri-bar-chart-fill" aria-hidden="true"></i>
+                    Progress
+                </span>
+            </header>
+
+            <p class="progress-message" id="progress-message" role="alert" hidden></p>
+
+            <section class="overall-progress-card" aria-labelledby="overall-progress-heading">
+                <div
+                    class="progress-ring progress-ring--overall"
+                    id="overall-progress-ring"
+                    role="progressbar"
+                    aria-label="Overall task completion"
+                    aria-valuenow="0"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuetext="0 percent"
+                >
+                    <span id="overall-progress-value">--%</span>
+                </div>
+
+                <div class="overall-progress-copy">
+                    <h2 id="overall-progress-heading">Overall Progress</h2>
+                    <p id="overall-progress-description">Loading your task progress...</p>
+                    <div
+                        class="overall-progress-track"
+                        id="overall-progress-track"
+                        role="progressbar"
+                        aria-label="Overall progress"
+                        aria-valuenow="0"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    >
+                        <span id="overall-progress-fill"></span>
+                    </div>
+                </div>
+
+                <div class="overview-stat overview-stat--total">
+                    <i class="ri-file-list-3-line" aria-hidden="true"></i>
+                    <strong id="total-tasks-value">--</strong>
+                    <span>Total Tasks</span>
+                </div>
+                <div class="overview-stat overview-stat--completed">
+                    <i class="ri-checkbox-circle-fill" aria-hidden="true"></i>
+                    <strong id="completed-tasks-value">--</strong>
+                    <span>Completed</span>
+                </div>
+                <div class="overview-stat overview-stat--pending">
+                    <i class="ri-time-line" aria-hidden="true"></i>
+                    <strong id="pending-tasks-value">--</strong>
+                    <span>Pending</span>
+                </div>
+            </section>
+
+            <div class="progress-panels">
+                <div class="progress-main-column">
+                    <section class="today-progress-panel" aria-labelledby="today-progress-heading">
+                        <header class="today-progress-heading">
+                            <div>
+                                <h2 id="today-progress-heading">
+                                    <i class="ri-calendar-check-line" aria-hidden="true"></i>
+                                    Today's Progress
+                                </h2>
+                                <p id="today-progress-description">Loading today's task progress...</p>
+                            </div>
+                            <strong id="today-progress-value">--%</strong>
+                        </header>
+                        <div
+                            class="today-progress-track"
+                            id="today-progress-track"
+                            role="progressbar"
+                            aria-label="Today's task completion"
+                            aria-valuenow="0"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuetext="0 percent"
+                        >
+                            <span id="today-progress-fill"></span>
+                        </div>
+                        <div class="today-progress-stats">
+                            <div>
+                                <strong id="today-total-value">--</strong>
+                                <span>Tasks Today</span>
+                            </div>
+                            <div>
+                                <strong id="today-completed-value">--</strong>
+                                <span>Completed</span>
+                            </div>
+                            <div>
+                                <strong id="today-pending-value">--</strong>
+                                <span>Pending</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="progress-panel subject-progress-panel" aria-labelledby="subject-progress-heading">
+                        <header class="progress-panel-heading">
+                            <h2 id="subject-progress-heading">
+                                <i class="ri-book-open-line" aria-hidden="true"></i>
+                                Subject-wise Progress
+                            </h2>
+                        </header>
+                        <div class="subject-progress-list" id="subject-progress-list" aria-live="polite">
+                            <p class="subject-progress-message">Loading subject progress...</p>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="progress-panel completion-panel" aria-labelledby="completion-heading">
+                    <header class="progress-panel-heading">
+                        <h2 id="completion-heading">
+                            <i class="ri-pie-chart-fill" aria-hidden="true"></i>
+                            Completion Rate
+                        </h2>
+                    </header>
+                    <div class="completion-content">
+                        <div
+                            class="progress-ring progress-ring--completion"
+                            id="completion-rate-ring"
+                            role="progressbar"
+                            aria-label="Task completion rate"
+                            aria-valuenow="0"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuetext="0 percent"
+                        >
+                            <span id="completion-rate-value">--%</span>
+                        </div>
+                        <ul class="completion-legend">
+                            <li>
+                                <span class="legend-dot legend-dot--completed" aria-hidden="true"></span>
+                                <span>Completed</span>
+                                <strong id="completion-legend-completed">--</strong>
+                            </li>
+                            <li>
+                                <span class="legend-dot legend-dot--pending" aria-hidden="true"></span>
+                                <span>Pending</span>
+                                <strong id="completion-legend-pending">--</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="progress.js"></script>
+</body>
+</html>

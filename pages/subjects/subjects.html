@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="../sidebar/sidebar.css">
+        <link rel="stylesheet" href="subjects.css">
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body data-page="subjects">
+    <main class="subject-layout">
+        <div class="subject-toast" id="subject-toast" role="alert" hidden></div>
+        <nav id="sidebar" aria-label="Main navigation"></nav>
+        <section class="subject-content">
+            <header class="subject-header">
+                <div >
+                    <h1 id="page-heading">Subjects</h1>
+                    <p id="what-it-does">Manage your subjects and track progress</p>
+                </div>
+                <div class="add-subjects">
+                    <button id="add-subject-btn" type="button" aria-controls="create-subject" aria-expanded="false">
+                        <span class="add-icon">+</span>
+                        <span class="add-sub-text">Add Subject</span>
+                    </button>
+                </div>
+            </header>
+            <section id="subject-section">
+                <p class="">No subject created yet create any subject</p>
+                 
+                 
+            </section>
+        </section>
+        <section class="create-subject" id="create-subject" aria-labelledby="create-subject-heading" hidden>
+            <form id="create-subject-form">
+                <div class="create-subject-heading">
+                    <div>
+                        <h2 id="create-subject-heading">Create a subject</h2>
+                        <p>Add a subject to organize your tasks and progress.</p>
+                    </div>
+                    <button class="close-create-subject" id="close-create-subject" type="button" aria-label="Close form">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <label for="subject-name">Subject name</label>
+                <input id="subject-name" name="subject" type="text" placeholder="e.g. Mathematics" maxlength="80" required>
+                <div class="create-subject-actions">
+                    <button class="cancel-create-subject" id="cancel-create-subject" type="button">Cancel</button>
+                    <button class="submit-create-subject" type="submit">Create subject</button>
+                </div>
+            </form>
+        </section>
+        <section class="edit-subject-modal" id="edit-subject-modal" aria-labelledby="edit-subject-heading" hidden>
+            <form id="edit-subject-form">
+                <div class="edit-subject-heading">
+                    <div>
+                        <h2 id="edit-subject-heading">Edit subject name</h2>
+                        <p>Update the name of this subject.</p>
+                    </div>
+                    <button class="close-edit-subject" id="close-edit-subject" type="button" aria-label="Close form">
+                        <i class="ri-close-line" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <label for="edit-subject-name">Subject name</label>
+                <input id="edit-subject-name" name="subjectName" type="text" maxlength="80" required>
+                <p class="edit-subject-error" id="edit-subject-error" role="alert" hidden></p>
+                <div class="edit-subject-actions">
+                    <button class="cancel-edit-subject" id="cancel-edit-subject" type="button">Cancel</button>
+                    <button class="save-edit-subject" type="submit">Save changes</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+<script type="module" src="subjects.js" ></script>
+</html>

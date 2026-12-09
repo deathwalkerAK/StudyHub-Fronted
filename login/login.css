@@ -1,0 +1,352 @@
+
+/* ===== Global ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+}
+
+button:hover {
+    cursor: pointer;
+}
+
+/* ===== Main Layout ===== */
+
+main {
+    width: 100%;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* ===== Left Section ===== */
+
+#left_section {
+    display: flex;
+    flex-direction: column;
+    background-color: #F4FFF5;
+    padding: 40px 20px 20px;
+}
+
+/* ===== Logo Section ===== */
+
+#logo-sec {
+
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#logo-sec img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+#logo-sec h1 {
+    font-size: 30px;
+    color: #333;
+    -webkit-text-stroke: 0.8px #3b3a3a;
+}
+
+#logo-sec span {
+    color: #35D95A;
+    -webkit-text-stroke: 0;
+}
+
+/* ===== Description Section ===== */
+
+#left_section .description {
+    padding: 100px 20px 40px;
+}
+
+#left_section .description h2 {
+    font-size: 36px;
+    line-height: 1.2;
+    color: #222222;
+}
+
+#left_section .description p {
+    color: #6A6A6A;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* ===== Illustration ===== */
+
+#left_section .img_div {
+    width: 70%;
+    margin: 0 auto;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+#left_section .img_div img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    /* object-fit: ; */
+    border-radius: inherit;
+}
+
+/* ===== Motivational Text ===== */
+
+#left_section > p {
+    text-align: center;
+    color: #35D95A;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 25px;
+}
+
+
+/* ===== Login Section ===== */
+
+#right_section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 100vh;
+    background-color: #ffffff;
+}
+
+/* ===== Login Card ===== */
+
+#right_section .login {
+    width: 50%;
+    padding: 50px;
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #e2fce2;
+}
+
+#right_section .login h1 {
+    align-self: center;
+    color: #35D95A;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* ===== Login Form ===== */
+
+#right_section .login form {
+    width: 100%;
+    padding: 30px 0 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+}
+
+/* ===== Input Groups ===== */
+
+#right_section .login form .input_group {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    color: #4b4b4b;
+}
+
+/* ===== Normal Input ===== */
+
+#right_section .login form input {
+    width: 100%;
+    padding: 12px 10px;
+
+    border: none;
+    border-radius: 5px;
+    outline: none;
+
+    font-size: 15px;
+    background-color: white;
+}
+
+.auth-feedback {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #f0c4c0;
+    border-radius: 7px;
+    background: #fff3f2;
+    color: #9f2d25;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.auth-feedback--success {
+    border-color: #bde8c8;
+    background: #effbf2;
+    color: #176b38;
+}
+
+.auth-feedback[hidden] {
+    display: none;
+}
+
+/* ===== Password Group ===== */
+
+.password_group {
+    width: 100%;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: white;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.password_group input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+}
+
+.password_group button {
+    height: 100%;
+    padding: 0 12px;
+
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+/* ===== Submit Button ===== */
+
+#right_section .login form > button[type="submit"] {
+    align-self: center;
+
+    margin-top: 10px;
+    padding: 10px 28px;
+
+    background-color: #35D95A;
+    color: white;
+
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#right_section .login form > button[type="submit"]:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+/* ===== Signup Navigation ===== */
+
+#right_section .signup {
+    display: none;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    width: 50%;
+    justify-content: center;
+    align-items: center;
+
+    padding: 5px 40px;
+
+    color: #35D95A;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.navigation button {
+    padding: 2px 15px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.navigation hr {
+    border: 1px solid #35D95A;
+}
+
+
+.hide{
+    display: none !important;
+}
+
+
+@media (max-width: 950px) {
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    #left_section {
+        display: none;
+    }
+
+    /* Logo */
+    #logo-sec {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+    }
+
+    /* Right section */
+    #right_section {
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto;
+        justify-content: center;
+        padding: 90px 15px;
+    }
+
+    /* Login, Signup and Forgot Password cards */
+    #right_section .login {
+        width: 100%;
+        max-width: 500px;
+        padding: 30px;
+        border-radius: 25px;
+    }
+
+    /* Card headings */
+    #right_section .login h1 {
+        text-align: center;
+        font-size: 32px;
+    }
+
+    /* Navigation */
+    .navigation {
+        width: 100%;
+        padding: 10px 0;
+        flex-wrap: wrap;
+    }
+
+}

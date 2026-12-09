@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub Dashboard</title>
+    <link rel="stylesheet" href="../sidebar/sidebar.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body data-page="dashboard">
+    <main class="dashboard-layout">
+        <nav id="sidebar" aria-label="Main navigation"></nav>
+
+        <section class="dashboard-content" aria-labelledby="welcome-heading">
+            <div class="account-toast" id="account-toast" role="alert" aria-live="assertive" hidden></div>
+            <header class="dashboard-header">
+                <div>
+                    <h1 id="welcome-heading" style="text-transform: capitalize;">
+                    </h1>
+                    <p>Keep going, you're doing great!</p>
+                </div>
+                <div class="header-actions" aria-label="Account">
+                    <span class="notification-icon" aria-label="Notifications">
+                        <i class="ri-notification-3-line" aria-hidden="true"></i>
+                    </span>
+                    <div class="profile-control">
+                        <button
+                            class="profile-avatar"
+                            id="profile-toggle"
+                            type="button"
+                            aria-label="Open account profile"
+                            aria-controls="profile-popover"
+                            aria-expanded="false"
+                        ></button>
+                        <section
+                            class="profile-popover"
+                            id="profile-popover"
+                            role="dialog"
+                            aria-labelledby="account-name"
+                            hidden
+                        >
+                            <div class="account-summary">
+                                <span class="account-avatar" id="account-avatar" aria-hidden="true"></span>
+                                <div>
+                                    <h2 id="account-name">Loading account...</h2>
+                                    <p id="account-full-name">Full name unavailable</p>
+                                    <p id="account-created-at">Account created date unavailable</p>
+                                </div>
+                            </div>
+
+                            <form class="password-form" id="change-password-form">
+                                <h3>Reset password</h3>
+                                <label for="old-password">Old password</label>
+                                <input
+                                    id="old-password"
+                                    name="oldPassword"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+                                <label for="new-password">New password</label>
+                                <input
+                                    id="new-password"
+                                    name="newPassword"
+                                    type="password"
+                                    autocomplete="new-password"
+                                    required
+                                >
+                                <p class="account-feedback" id="account-feedback" role="status" aria-live="polite" hidden></p>
+                                <button class="change-password-button" id="change-password-submit" type="submit">
+                                    Change password
+                                </button>
+                            </form>
+
+                            <button class="logout-button" id="logout-button" type="button">
+                                <i class="ri-logout-box-r-line" aria-hidden="true"></i>
+                                Log out
+                            </button>
+                        </section>
+                    </div>
+                </div>
+            </header>
+
+            <section class="summary-section summary-section--overall" aria-labelledby="overall-summary-heading">
+                <h2 class="summary-section-heading" id="overall-summary-heading">Overall progress</h2>
+                <div class="summary-grid" aria-label="All-time task summary">
+                    <article class="summary-card summary-card--total">
+                        <span class="summary-icon summary-icon--blue" aria-hidden="true">
+                            <i class="ri-list-check-2"></i>
+                        </span>
+                        <div class="summary-copy">
+                            <p>Total tasks</p>
+                            <strong id="overall-total">0</strong>
+                        </div>
+                    </article>
+                    <article class="summary-card summary-card--completed">
+                        <span class="summary-icon summary-icon--green" aria-hidden="true">
+                            <i class="ri-check-line"></i>
+                        </span>
+                        <div class="summary-copy">
+                            <p>Completed</p>
+                            <strong id="overall-completed">0</strong>
+                        </div>
+                    </article>
+                    <article class="summary-card summary-card--remaining">
+                        <span class="summary-icon summary-icon--orange" aria-hidden="true">
+                            <i class="ri-time-line"></i>
+                        </span>
+                        <div class="summary-copy">
+                            <p>Remaining</p>
+                            <strong id="overall-remaining">0</strong>
+                        </div>
+                    </article>
+                    <article class="summary-card summary-card--completion completion-card">
+                        <div class="completion-heading">
+                            <div class="summary-copy">
+                                <p>Completion</p>
+                                <strong id="overall-completion">0.00%</strong>
+                            </div>
+                            <span class="completion-detail" id="overall-completion-detail">0 of 0 completed</span>
+                        </div>
+                        <div
+                            class="completion-track"
+                            id="overall-completion-progress"
+                            role="progressbar"
+                            aria-label="All-time task completion"
+                            aria-valuenow="0"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuetext="0 percent"
+                        >
+                            <span class="completion-fill" id="overall-completion-fill" style="width: 0%"></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="summary-section summary-section--today" aria-labelledby="today-summary-heading">
+                <h2 class="summary-section-heading" id="today-summary-heading">Today's progress</h2>
+                <div class="summary-grid" aria-label="Today's task summary">
+                    <article class="summary-card summary-card--total">
+                        <span class="summary-icon summary-icon--blue" aria-hidden="true">
+                            <i class="ri-list-check-2"></i>
+                        </span>
+                        <div class="summary-copy">
+                            <p>Total tasks today</p>
+                            <strong id="today-total">12</strong>
+                        </div>
+                    </article>
+                    <article class="summary-card summary-card--completed">
+                        <span class="summary-icon summary-icon--green" aria-hidden="true">
+                            <i class="ri-check-line"></i>
+                        </span>
+                        <div class="summary-copy">
+                            <p>Completed today</p>
+                            <strong id="today-completed">7</strong>
+                        </div>
+                    </article>
+                    <article class="summary-card summary-card--remaining">
+                        <span class="summary-icon summary-icon--orange" aria-hidden="true">
+                            <i class="ri-time-line"></i>
+                        </span>
+                        <div class="summary-copy">
+                            <p>Remaining today</p>
+                            <strong id="today-remaining">5</strong>
+                        </div>
+                    </article>
+                    <article class="summary-card summary-card--completion completion-card">
+                        <div class="completion-heading">
+                            <div class="summary-copy">
+                                <p>Completion today</p>
+                                <strong id="today-completion">58.33%</strong>
+                            </div>
+                            <span class="completion-detail" id="today-completion-detail">7 of 12 completed</span>
+                        </div>
+                        <div
+                            class="completion-track"
+                            id="today-completion-progress"
+                            role="progressbar"
+                            aria-label="Today's task completion"
+                            aria-valuenow="58.33"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuetext="58.33 percent"
+                        >
+                            <span class="completion-fill" id="today-completion-fill" style="width: 58.33%"></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="dashboard-middle" aria-label="Study progress and motivation">
+                <section class="subject-card" id="subject-progress" aria-labelledby="subject-heading">
+                    <header class="card-heading">
+                        <h2 id="subject-heading">Subject Progress</h2>
+                        <a href="../subjects/subjects.html">View All <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                    </header>
+                    <div class="subject-list" aria-live="polite">
+                        <p class="subject-status">Loading subject progress...</p>
+                    </div>
+                </section>
+
+                <aside class="goal-card" aria-labelledby="goal-heading">
+                    <div class="goal-decoration" aria-hidden="true">
+                        <span class="goal-sparkle sparkle-one">✦</span>
+                        <span class="goal-sparkle sparkle-two">✦</span>
+                        <span class="goal-sparkle sparkle-three">✦</span>
+                        <span class="goal-target">🎯</span>
+                    </div>
+                    <h2 id="goal-heading">Aim High!</h2>
+                    <p>Small steps lead to<br>big results.</p>
+                    <div class="goal-hills" aria-hidden="true"></div>
+                </aside>
+            </section>
+
+            <section class="task-shortcuts" aria-label="Task reminders">
+                <article class="task-shortcut" id="overdue-tasks">
+                    <span class="shortcut-icon shortcut-icon--overdue" aria-hidden="true">
+                        <i class="ri-error-warning-fill"></i>
+                    </span>
+                    <div class="shortcut-copy">
+                        <p>Overdue Tasks</p>
+                        <strong id="overdue-count">0</strong>
+                    </div>
+                    <a href="#overdue-tasks">View <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                </article>
+                <article class="task-shortcut" id="upcoming-tasks">
+                    <span class="shortcut-icon shortcut-icon--upcoming" aria-hidden="true">
+                        <i class="ri-calendar-event-line"></i>
+                    </span>
+                    <div class="shortcut-copy">
+                        <p>Upcoming Tasks</p>
+                        <strong id="upcoming-count">0</strong>
+                    </div>
+                    <a href="#upcoming-tasks">View <i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+                </article>
+            </section>
+        </section>
+
+        <script type="module" src="dashboard.js"></script>
+    </main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="login.css">
+    <script type="module" src="./login.js"></script>
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <main>
+        <div id="logo-sec">
+            <img src="../Gemini_Generated_Image_dsqorsdsqorsdsqo.png" alt="StudyHub Logo">
+        
+            <a href="./index.html">
+                <h1>Study<span>Hub</span></h1>
+            </a>
+        </div>
+        <section id="left_section" class="section1">
+    
+            <div class="description">
+                <h2 class="main_heading">
+                    Your Journey to Better Learning Starts Here.
+                </h2>
+    
+                <p>
+                    Organize your subjects, manage daily tasks,
+                    and track your progress — all in one place.
+                </p>
+            </div>
+    
+            <div class="img_div">
+                <img src="./study_img.jpg" alt="Student studying">
+            </div>
+    
+            <p>Small steps today, big achievements tomorrow.</p>
+    
+        </section>
+    
+        <section id="right_section" class="section2">
+            <div class="login" id="login">
+                <h1>Login</h1>
+                <form action="" method="post" id="login-form">
+                    <div class="input_group">
+                        <label for="login_email">Email Address</label>
+                        <input type="email" id="login_email" name="email" placeholder="Enter you email" required>
+                    </div>
+                    <div class="input_group">
+                        <label for="login_password">Password</label>
+                        <div class="password_group">
+                            <input type="password" id="login_password" name="password" placeholder="Enter you password" required>
+                            <button type="button" aria-label="Show password" aria-pressed="false">
+                                👁
+                            </button>
+                        </div>
+                        
+                    </div>
+                    <p class="auth-feedback" id="login-feedback" role="alert" hidden></p>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+            <div class="login hide" id="create">
+                <h1>Create Your Account</h1>
+                <form action="" method="post" id="signup-form">
+                    <div class="input_group">
+                        <label for="signup_name">Full Name</label>
+                        <input type="text" id="signup_name" name="fullName" placeholder="Enter your full name" autocomplete="name">
+                    </div>
+                    <div class="input_group">
+                        <label for="signup_username">Username</label>
+                        <input type="text" id="signup_username" name="username" placeholder="Enter your username" autocomplete="username" required>
+                    </div>
+                    <div class="input_group">
+                        <label for="signup_email">Email Address</label>
+                        <input type="email" id="signup_email" name="email" placeholder="Enter your email" autocomplete="email" required>
+                    </div>
+                    <div class="input_group">
+                        <label for="signup_password">Password</label>
+                        <div class="password_group">
+                            <input type="password" id="signup_password" name="password" placeholder="Enter your password" autocomplete="new-password" required>
+                            <button type="button" aria-label="Show password" aria-pressed="false">
+                                👁
+                            </button>
+                        </div>
+                    </div>
+                    <p class="auth-feedback" id="signup-feedback" role="alert" hidden></p>
+                    <button type="submit">Create Account</button>
+                </form>
+            </div>
+            <div class="login hide" id="forgot_password">
+                <h1>Reset your password</h1>
+                <form action="" method="post" id="forgot-password-form">
+                    <div class="input_group">
+                        <label for="forgot_password_email">Enter your registered email address.</label>
+                        <input type="email" id="forgot_password_email" name="email" placeholder="Enter your email" autocomplete="email" required>
+                    </div>
+                    <p class="auth-feedback" id="forgot-password-feedback" role="alert" hidden></p>
+                    <button type="submit">Send Reset Link</button>
+                </form>
+            </div>
+            <div class="login hide" id="resend_verify_email">
+                <h1>Resend Verification Email</h1>
+                <form action="" method="post" id="resend-verification-form">
+                    <div class="input_group">
+                        <label for="resend_verification_email">Enter your registered email address.</label>
+                        <input type="email" id="resend_verification_email" name="email" placeholder="Enter your email" autocomplete="email" required>
+                    </div>
+                    <p class="auth-feedback" id="resend-verification-feedback" role="alert" hidden></p>
+                    <button type="submit">Resend Verification Email</button>
+                </form>
+            </div>
+            <div class="navigation" id="navi_btw_log" style="display: flex;">
+                <button type="button" id="signup_div_btn">Create Account</button>
+                <hr>
+                <button type="button" id="forgot_password_btn">Forgot password</button>
+                <button type="button" id="resend_verification_btn">Resend verification</button>
+                <button type="button" id="login_btn" class="hide">Login</button>
+            </div>
+        </section>
+    </main>
+    
+</body>
+
+</html>
